@@ -15,6 +15,10 @@
     "forgotPassword": {
       "path": "layouts/forgotPassword",
       "templates": ["html", "txt"]
+    },
+    "inviteUser": {
+      "path": "layouts/inviteUser",
+      "templates": ["html", "txt"]
     }
   }
 }
