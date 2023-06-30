@@ -19,6 +19,10 @@
     "inviteUser": {
       "path": "layouts/inviteUser",
       "templates": ["html", "txt"]
+    },
+    "twoFactorAuth": {
+      "path": "layouts/twoFactorAuth",
+      "templates": ["txt"]
     }
   }
 }
