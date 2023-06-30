@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/@rocketmakers/orbit-template-http-repository/lib/serviceJsonSchema.json",
+  "partials": {},
+  "layouts": {
+    "twoFactorAuth": {
+      "path": "layouts/twoFactorAuth",
+      "templates": ["txt"]
+    }
+  }
+}

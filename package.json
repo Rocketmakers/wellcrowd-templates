@@ -1,7 +1,7 @@
 {
   "name": "wellcrowd-templates",
   "scripts": {
-    "gen-payload-schemas": "npx generate-schemas --serviceNames=sendgrid",
+    "gen-payload-schemas": "npx generate-schemas --serviceNames=sendgrid,twilio",
     "test-sendgrid-templates": "npx validate-templates --serviceName=sendgrid",
     "compile-layouts": "ts-node runScripts/compileLayouts.ts --serviceName=sendgrid"
   },
