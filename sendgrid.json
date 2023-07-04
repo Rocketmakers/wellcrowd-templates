@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/@rocketmakers/orbit-template-http-repository/lib/serviceJsonSchema.json",
+  "partials": {
+    "header": {
+      "path": "partials/html/header.handlebars"
+    },
+    "footer": {
+      "path": "partials/html/footer.handlebars"
+    },
+    "styles": {
+      "path": "partials/html/styles.handlebars"
+    }
+  },
+  "layouts": {
+    "forgotPassword": {
+      "path": "layouts/forgotPassword",
+      "templates": ["html", "txt"]
+    },
+    "inviteUser": {
+      "path": "layouts/inviteUser",
+      "templates": ["html", "txt"]
+    },
+    "twoFactorAuth": {
+      "path": "layouts/twoFactorAuth",
+      "templates": ["txt"]
+    }
+  }
+}
