@@ -17,7 +17,31 @@
       "templates": ["html", "txt"]
     },
     "inviteUser": {
-      "path": "layouts/inviteUser",
+      "path": "layouts/inviteUser/legacy",
+      "templates": ["html", "txt"]
+    },
+    "inviteUserAPPUser": {
+      "path": "layouts/inviteUser/appUser",
+      "templates": ["html", "txt"]
+    },
+    "inviteUserCaseManager": {
+      "path": "layouts/inviteUser/caseManager",
+      "templates": ["html", "txt"]
+    },
+    "inviteUserCustomerManager": {
+      "path": "layouts/inviteUser/customerManager",
+      "templates": ["html", "txt"]
+    },
+    "inviteUserHRManager": {
+      "path": "layouts/inviteUser/hrManager",
+      "templates": ["html", "txt"]
+    },
+    "inviteUserSeniorManager": {
+      "path": "layouts/inviteUser/seniorManager",
+      "templates": ["html", "txt"]
+    },
+    "inviteUserTeamManager": {
+      "path": "layouts/inviteUser/teamManager",
       "templates": ["html", "txt"]
     },
     "twoFactorAuth": {
