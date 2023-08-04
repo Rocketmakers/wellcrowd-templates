@@ -4,12 +4,12 @@
     {
       "username": "test@rocketmakers.com",
       "returnUrl": "https://www.rocketmakers.com",
-      "managerDashboardUrl": "https://case-manager.wellcrowd.co.uk/login"
+      "appUrl": "https://case-manager.wellcrowd.co.uk/login"
     },
     {
       "username": "test2@rocketmakers.com",
       "returnUrl": "https://www.rocketmakers.com",
-      "managerDashboardUrl": "https://case-manager.wellcrowd.co.uk/login"
+      "appUrl": "https://case-manager.wellcrowd.co.uk/login"
     }
   ],
   "type": "object",
@@ -20,13 +20,13 @@
     "returnUrl": {
       "type": "string"
     },
-    "managerDashboardUrl": {
+    "appUrl": {
       "type": "string"
     }
   },
   "required": [
     "returnUrl",
-    "managerDashboardUrl",
+    "appUrl",
     "username"
   ],
   "$schema": "http://json-schema.org/draft-07/schema#"
