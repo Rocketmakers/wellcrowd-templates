@@ -20,6 +20,10 @@
       "path": "layouts/inviteUser/legacy",
       "templates": ["html", "txt"]
     },
+    "inviteUserUnified": {
+      "path": "layouts/inviteUser/unified",
+      "templates": ["html", "txt"]
+    },
     "inviteUserAPPUser": {
       "path": "layouts/inviteUser/appUser",
       "templates": ["html", "txt"]
