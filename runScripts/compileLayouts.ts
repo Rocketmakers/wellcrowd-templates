@@ -1,13 +1,16 @@
 #!/usr/bin/env ts-node
 
-import * as handlebars from "handlebars"
-import * as Ajv from "ajv"
-import * as path from "path"
-import { setDefaultLoggerLevel, createLogger } from "@rocketmakers/shell-commands/lib/logger"
-import { Args } from "@rocketmakers/shell-commands/lib/args"
-import { FileSystem } from "@rocketmakers/shell-commands/lib/fs"
+import * as handlebars from "handlebars";
+import * as Ajv from "ajv";
+import * as path from "path";
+import {
+  setDefaultLoggerLevel,
+  createLogger,
+} from "@rocketmakers/shell-commands/lib/logger";
+import { Args } from "@rocketmakers/shell-commands/lib/args";
+import { FileSystem } from "@rocketmakers/shell-commands/lib/fs";
 
-const logger = createLogger("generate-schemas")
+const logger = createLogger("generate-schemas");
 
 async function run() {
   const args = await Args.match({
@@ -22,70 +25,88 @@ async function run() {
       shortName: "s",
       mandatory: true,
     }),
-  })
+  });
 
   if (!args) {
     if (process.argv.includes("--help")) {
-      return
+      return;
     }
 
-    throw new Error("There was a problem parsing the arguments")
+    throw new Error("There was a problem parsing the arguments");
   }
 
-  const { log, serviceName } = args
+  const { log, serviceName } = args;
 
-  setDefaultLoggerLevel(log as any)
+  setDefaultLoggerLevel(log as any);
 
-  const fileName = `${serviceName}.json`
-  const serviceJson = JSON.parse(FileSystem.readFile(fileName))
+  const fileName = `${serviceName}.json`;
+  const serviceJson = JSON.parse(FileSystem.readFile(fileName));
 
-  const serviceJsonSchema = JSON.parse(FileSystem.readFile("node_modules/@rocketmakers/orbit-template-http-repository/lib/serviceJsonSchema.json"))
+  const serviceJsonSchema = JSON.parse(
+    FileSystem.readFile(
+      "node_modules/@rocketmakers/orbit-template-http-repository/lib/serviceJsonSchema.json"
+    )
+  );
 
-  const ajv = new Ajv({ allErrors: true, verbose: true })
-  const validServiceJson = ajv.validate(serviceJsonSchema, serviceJson)
+  const ajv = new Ajv({ allErrors: true, verbose: true });
+  const validServiceJson = ajv.validate(serviceJsonSchema, serviceJson);
 
   if (!validServiceJson) {
-    throw new Error(`The file ${fileName} failed to meet the predefined schema with the following errors: ${ajv.errors ? ajv.errors.map((x) => x.message).toString() : ""}`)
+    throw new Error(
+      `The file ${fileName} failed to meet the predefined schema with the following errors: ${
+        ajv.errors ? ajv.errors.map((x) => x.message).toString() : ""
+      }`
+    );
   }
 
-  const { partials, layouts } = serviceJson
+  const { partials, layouts } = serviceJson;
 
-  logger.info("Registering partials --> ")
+  logger.info("Registering partials --> ");
 
   for (const partial in partials) {
-    const content = FileSystem.readFile(partials[partial].path)
-    handlebars.registerPartial(partial, content)
-    logger.info("Registered partial: ", partial)
+    const content = FileSystem.readFile(partials[partial].path);
+    handlebars.registerPartial(partial, content);
+    logger.info("Registered partial: ", partial);
   }
 
-  logger.info("Compiling layouts --> ")
+  logger.info("Compiling layouts --> ");
 
   for (const layout in layouts) {
     layouts[layout].templates.forEach(async (template: string) => {
-      const content = FileSystem.readFile(`${layouts[layout].path}/${template}.handlebars`)
+      const content = FileSystem.readFile(
+        `${layouts[layout].path}/${template}.handlebars`
+      );
 
-      const data = JSON.parse(FileSystem.readFile(`${layouts[layout].path}/payloadSchema.json`)).examples[0]
-      const compile = handlebars.compile(content, { strict: true })
+      const examples: Array<any> = JSON.parse(
+        FileSystem.readFile(`${layouts[layout].path}/payloadSchema.json`)
+      ).examples;
+      for (let index = 0; index < examples.length; index++) {
+        const data = examples[index];
+        const compile = handlebars.compile(content, { strict: true });
 
-      try {
-        const res = compile(data)
-        const dir = path.join(__dirname, "../compiledLayouts")
-        if (!FileSystem.exists(dir)) {
-          await FileSystem.makeDirectory(dir)
+        try {
+          const res = compile(data);
+          const dir = path.join(__dirname, "../compiledLayouts");
+          if (!FileSystem.exists(dir)) {
+            await FileSystem.makeDirectory(dir);
+          }
+          await FileSystem.writeFileAsync(
+            path.join(dir, `${layout}.${index}.${template}`),
+            res
+          );
+          logger.trace("Compiled template: ", res);
+        } catch (error: any) {
+          throw new Error(error);
         }
-        await FileSystem.writeFileAsync(path.join(dir, `${layout}.${template}`), res)
-        logger.trace("Compiled template: ", res)
-      } catch (error: any) {
-        throw new Error(error)
       }
-    })
-    logger.info("Compiled layout: ", layout)
+    });
+    logger.info("Compiled layout: ", layout);
   }
 
-  logger.info("Templates successfully validated for service: ", serviceName)
+  logger.info("Templates successfully validated for service: ", serviceName);
 }
 
 run().catch((err) => {
-  logger.fatal(err)
-  process.exit(-1)
-})
+  logger.fatal(err);
+  process.exit(-1);
+});
