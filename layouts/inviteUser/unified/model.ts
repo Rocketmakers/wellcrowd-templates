@@ -37,4 +37,12 @@ export const sampleData: IModel[] = [
     isAppUser: true,
     isPortalUser: true,
   },
+  {
+    username: "test4@rocketmakers.com",
+    returnUrl: "https://www.rocketmakers.com",
+    portalUrl: "https://staging-admin.wellcrowd.co.uk/login",
+    appUrl: "https://staging-app.wellcrowd.co.uk/login",
+    isAppUser: true,
+    isPortalUser: true,
+  }
 ];

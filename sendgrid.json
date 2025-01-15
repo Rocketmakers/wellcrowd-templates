@@ -51,6 +51,10 @@
     "twoFactorAuth": {
       "path": "layouts/twoFactorAuth",
       "templates": ["txt"]
+    },
+    "caseManagerCallRequested": {
+      "path": "layouts/caseManagerCallRequested",
+      "templates": ["html", "txt"]
     }
   }
 }
